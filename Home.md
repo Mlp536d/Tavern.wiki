@@ -1,1 +1,47 @@
-Welcome to the Tavern wiki!
+Welcome to the **tavern** wiki: guides, step-by-step walkthroughs and command examples.
+
+tavern is an encrypted messenger with **no server**. Messages go straight from one computer
+to the other over Tor, encrypted end to end with post-quantum cryptography. Nothing is
+installed on the system, and everything tavern keeps on disk is encrypted with your
+passphrase.
+
+> tavern is still in development. Versions are not compatible with each other: you and your
+> contacts must all use the [latest release](https://github.com/Mlp536d/Tavern/releases/latest).
+
+## Two programs, one folder
+
+| Program | What it is | For whom |
+|---|---|---|
+| `tavern-gui` | graphical window, started with a double-click | everyone |
+| `tavern-cli` | command line, plus `tavern-cli room`, a chat room in the terminal | terminal users, scripts |
+
+Both programs come in the same archive and share the same data folder (`tavern-data`, next to
+them). Your identity, contacts and groups are the same in both.
+
+## Chapters
+
+1. [Installation](Installation): download, check, first launch
+2. [Step by step: the window](Step-by-step-the-window): from first launch to your first message
+3. [Step by step: the terminal room](Step-by-step-the-terminal-room)
+4. [Step by step: the command line](Step-by-step-the-command-line)
+5. [Contacts and fingerprints](Contacts-and-fingerprints)
+6. [Groups](Groups)
+7. [Sending and receiving files](Files)
+8. [Settings: cover traffic, history, bridges, colors](Settings)
+9. [Emergency wipe and good habits](Security)
+10. [Reference: `/` commands (room and window)](Room-and-window-commands)
+11. [Reference: `tavern-cli` commands](CLI-commands)
+12. [Troubleshooting and FAQ](Troubleshooting)
+
+## In one minute
+
+1. Unpack the archive, open `tavern-gui`, choose a passphrase.
+2. Click **my key**, then **Copy key**, and send it to a friend. They do the same.
+3. Each of you clicks **+ contact** and pastes the other's key.
+4. Compare your fingerprints out loud (phone, in person).
+5. Click the contact, write, press **Enter**. The message leaves as soon as you are both
+   online.
+
+For how tavern works inside and what it protects against, see the
+[README](https://github.com/Mlp536d/Tavern#readme) and the
+[threat model](https://github.com/Mlp536d/Tavern/blob/main/THREAT-MODEL.md).

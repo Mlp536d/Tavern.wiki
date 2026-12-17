@@ -1,0 +1,1 @@
+tavern is free software (GPL-3.0-or-later). This wiki describes the [latest release](https://github.com/Mlp536d/Tavern/releases/latest); how it works inside is in the [README](https://github.com/Mlp536d/Tavern#readme) and the [threat model](https://github.com/Mlp536d/Tavern/blob/main/THREAT-MODEL.md).
