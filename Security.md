@@ -56,8 +56,7 @@ Plaintext copies you took out with **Save as** are not touched: delete them your
 **The data folder**
 
 - `tavern-data/` is entirely encrypted (except your public key); it can sit on a USB stick.
-- Avoid restoring an **old copy** of it: it would bring back old message keys, and your
-  sessions with your contacts may no longer match.
+- Back it up by copying it, tavern closed: see [Backup](#backup).
 
 **Network**
 
@@ -66,6 +65,35 @@ Plaintext copies you took out with **Save as** are not touched: delete them your
 - Leave [cover traffic](Settings#cover-traffic) on (`low` or `high`) so nobody can tell when
   you write.
 - If Tor is blocked, use [bridges](Settings#bridges-if-tor-is-blocked).
+
+## Backup
+
+Your whole identity is the `tavern-data` folder: copy it **while tavern is closed**, and keep
+the copy somewhere safe. To restore it, put the copy back in place of the folder (or open it
+with `--data`) and type the passphrase it had.
+
+**After opening an older copy, restart your conversations once.** Each message moves the
+conversation's keys forward: after a couple of exchanges, the sessions in a copy no longer
+match your contacts', and nothing passes, in either direction. Then:
+
+| Where | How |
+|---|---|
+| Window | `/reset`, or `settings` then "Restart all conversations…" |
+| Room | `/reset` |
+| CLI | `tavern-cli reset-sessions` |
+
+You confirm (in the room, by typing `yes`). Your next message to each contact
+opens a new session, which their tavern accepts on its own. What they write to you before that
+first round trip is done may be lost: tell them. Contacts, groups, history and received files
+stay as they were in the copy.
+
+**Never run two copies at once**, on one computer or two: each would move the same sessions
+forward on its own, and messages would be lost. To change computers, close tavern, move the
+folder, and open it on the other one.
+
+**The copy is as sensitive as the folder.** It is encrypted by your passphrase, but whoever
+gets it and your passphrase reads what its history had kept, even after you erased it from
+the folder.
 
 ## What tavern does not hide
 

@@ -64,6 +64,7 @@ See [Settings](Settings).
 |---|---|
 | `/help` | the list of commands |
 | `/quit` | quit (room: also Esc or Ctrl+C) |
+| `/reset` | restart all conversations, once after opening an [older copy](Security#backup) of your data folder (asks for `yes`) |
 | `/wipe` | [emergency wipe](Security#emergency-wipe) (asks for `WIPE`) |
 
 ## Keys

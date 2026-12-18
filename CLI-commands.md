@@ -136,12 +136,14 @@ tavern-cli bridges add webtunnel [2001:db8::1]:443 FINGERPRINT url=https://examp
 tavern-cli bridges remove 1
 ```
 
-## Emergency
+## Backup and emergency
 
 | Command | Effect |
 |---|---|
+| `reset-sessions` | restart all conversations, once after opening an [older copy](Security#backup) of your data folder |
 | `wipe` | destroy identity, contacts, sessions, groups, received files and pending messages (type `WIPE` to confirm) |
 
 ```sh
+tavern-cli reset-sessions
 tavern-cli wipe
 ```
