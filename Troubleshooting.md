@@ -94,7 +94,14 @@ screen, use `tavern-cli room` instead.
 Not with the same identity at the same time: each copy of the data folder would advance its
 sessions on its own, and they would no longer match. Use one identity per device, or carry
 the whole folder on a USB stick (programs and `tavern-data` together) and only run it from
-there.
+there. To move to another computer, close tavern and move the folder.
+
+## Nothing passes any more after restoring a copy
+
+The copy holds the conversation keys of the day it was made: your contacts have moved on
+since. Restart all conversations once: `/reset` in the room or the window, or
+`tavern-cli reset-sessions`. Your next message to each contact opens a new session. See
+[Backup](Security#backup).
 
 ## Does my contact know my IP address?
 
@@ -103,9 +110,25 @@ nor someone watching the network see who is talking to whom.
 
 ## A new version is out: what about my data?
 
-Until the project is complete, versions are not compatible with each other. Read the
-[changelog](https://github.com/Mlp536d/Tavern/blob/main/CHANGELOG.md), update **together with
-your contacts**, and expect to create a new identity if the formats changed.
+From 1.0 on, every 1.x version opens the data folders of the earlier ones and talks with
+contacts on any 1.x: update when you like, without waiting for your contacts. See
+[Updating](Installation#updating).
+
+## "this data folder was written by a newer version of tavern"
+
+You opened the folder with an older tavern than the one that last wrote it. Use the newer
+version (download the latest one): the older one cannot read it.
+
+## "this data folder comes from a version of tavern before 1.0"
+
+Versions before 1.0 used other formats, which 1.x cannot read. Start a new data folder
+(another location, or after `tavern-cli wipe`), then give your new key to your contacts or
+exchange [invitation codes](Contacts-and-fingerprints) again.
+
+## "… uses tavern 2.x, which cannot talk with this version"
+
+A contact (or a group member) uses another major version of tavern. The message says which of
+you must update. Nothing passes between you until then; your messages to them wait.
 
 ## Something else?
 

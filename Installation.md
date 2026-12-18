@@ -96,10 +96,17 @@ tavern-cli --data /path/to/folder me
 TAVERN_DATA=/path/to/folder tavern-cli room
 ```
 
-See [Emergency wipe and good habits](Security) for backups.
+To back it up, copy it while tavern is closed: see [Backup](Security#backup).
 
 ## Updating
 
-Versions are not compatible with each other until the project is complete. A new version
-may need a new identity: read the [changelog](https://github.com/Mlp536d/Tavern/blob/main/CHANGELOG.md)
-before updating, and update together with your contacts.
+Close tavern, replace the programs, and keep `tavern-data`. From 1.0 on, every 1.x version:
+
+- opens a data folder written by any earlier 1.x;
+- talks with contacts on any 1.x version, older or newer: new features are only used when both
+  sides have them.
+
+A change that cannot keep this promise will be called 2.0, and tavern will tell you if a
+contact uses another major version. Data folders from versions before 1.0 cannot be opened:
+start a new one. What changed in each version is in the
+[changelog](https://github.com/Mlp536d/Tavern/blob/main/CHANGELOG.md).
