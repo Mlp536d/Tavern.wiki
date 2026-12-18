@@ -31,11 +31,15 @@ tavern-cli me
 
 | Command | Effect |
 |---|---|
+| `contact invite <NAME>` | invite a new contact with a one-time code (10 minutes); shows the code, waits for them, saves them as NAME |
+| `contact accept <NAME> <CODE>` | accept a contact's invitation code (`4127-amber-nylon`, or `4127 amber nylon`); saves them as NAME |
 | `contact add <NAME> <KEY>` | add (or update) a contact; KEY is the `taverne2:...` text or a file |
 | `contact list` | contacts and their fingerprints |
 | `contact delete <NAME>` | delete a contact, your history with them and the messages waiting for them |
 
 ```sh
+tavern-cli contact invite bob
+tavern-cli contact accept alice 4127-amber-nylon
 tavern-cli contact add bob bob.pub
 tavern-cli contact add carol taverne2:Xy3...
 tavern-cli contact list

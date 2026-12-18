@@ -39,6 +39,8 @@ See [Groups](Groups).
 
 | Command | Effect | Example |
 |---|---|---|
+| `/invite <name>` | invite a new contact with a one-time code (10 minutes); they will be saved as `<name>` | `/invite bob` |
+| `/accept <name> <code>` | accept a contact's invitation code; they are saved as `<name>` | `/accept alice 4127-amber-nylon` |
 | `/delete <contact>` | delete a contact: session, history and pending messages destroyed (asks for `yes`) | `/delete carol` |
 | `/forget` | destroy the history of the current conversation (asks for `yes`) | `/forget` |
 | `/history [duration]` | show or change how long history is kept: `unlimited`, `1y`, `30d`, `7d`, `1d`, `off` | `/history 30d` |

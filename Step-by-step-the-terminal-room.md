@@ -24,7 +24,19 @@ recover a forgotten passphrase.**
 If you already created your identity with the window, skip this step: the window and the
 room share the same folder.
 
-## Step 2: give your key, add your friend
+## Step 2: add your friend
+
+The simplest way is an invitation code, from the room (step 3): `/invite bob` shows a code
+such as `4127-amber-nylon`, valid 10 minutes; your friend types `/accept alice 4127-amber-nylon`
+(or **Accept a code** in the window). You have then added each other:
+
+```
+invitation code for bob: 4127-amber-nylon  (valid until 14:32, one use)
+...
+bob added as a contact; fingerprint: ABF1 4BC3 B626 1B83 6207 AE1F 4EC9 E736 8FCD DB30
+```
+
+Or with the public keys:
 
 ```sh
 tavern-cli me

@@ -38,6 +38,19 @@ with an invisible round trip at the next fetches; the "?" then disappears.
 
 If the "?" stays, the session was never confirmed: check bob's fingerprint with him out loud.
 
+## "invitation not found after 5 minutes"
+
+The code your contact gave you leads nowhere. In order:
+
+1. **Check the code** with them, character by character: a wrong digit or word leads to another
+   invitation, which does not exist. (A word tavern does not know is reported at once.)
+2. **Is it still valid?** A code lasts 10 minutes and serves once. It also stops when the
+   dialog is closed, the room left or the command stopped on their side.
+3. **Are both clocks right**, to within a few minutes? The code is tied to the time.
+
+Then let them create a new code. "invitation expired: nobody used the code within 10 minutes"
+on the inviting side means the same: create a new one.
+
 ## "new prekey: give your key again…"
 
 Your "prekey" (the key a contact uses to write to you for the first time) has been renewed.

@@ -28,33 +28,35 @@ title, a badge shows where it is:
 
 If it stays yellow, Tor may be blocked on your network: see [Settings](Settings#bridges-if-tor-is-blocked).
 
-## Step 3: give your key
+## Step 3: invite your friend with a code
 
-1. Click **my key** (bottom left).
-2. Click **Copy key**: your public key (a long text starting with `taverne2:`) is copied.
-3. Send it to your friend by any means: email, another messenger, a file on a USB stick.
-   It is public: there is no harm if someone else sees it.
+Both of you have tavern open. One invites, the other accepts:
 
-The same dialog shows your **fingerprint**, 10 groups of 4 characters, for example
-`63F8 184B 09E9 1C42 19E3 E9F2 40D9 CAA1 AC99 1606`. Keep the dialog open for step 5.
+1. **You** click **+ contact**, keep **Invite with a code**, type the **name** you give your
+   friend (letters, digits, `-` and `_`, for example `bob`), then **Create a code**.
+2. A code shows in large letters, for example `4127-amber-nylon`, valid 10 minutes, for one
+   use. Read it to your friend (phone, in person), or send it (**Copy code**).
+3. **Your friend** clicks **+ contact**, then **Accept a code**, types the name they give you
+   and the code, then **Accept**.
+4. A few seconds to two minutes later, both dialogs say `added. Fingerprint: ...`. You have
+   added each other.
 
-## Step 4: add your friend
+**Without a code**: **my key**, **Copy key**, and send your public key (a long text starting
+with `taverne2:`); your friend does the same; each one pastes the other's key in **+ contact**,
+**Paste their key**, then **Add**. **You must both add each other**: tavern only accepts
+connections from its contacts.
 
-1. Click **+ contact**.
-2. **Name**: how you will call them (letters, digits, `-` and `_`, for example `bob`).
-3. **Their public key**: paste the `taverne2:...` text they sent you.
-4. Click **Add**. tavern shows their fingerprint.
+## Step 4: find your fingerprint
 
-Your friend does the same with **your** key. **You must both add each other**: tavern only
-accepts connections from its contacts. A message to someone who has not added you yet waits
-until they do.
+Click **my key** (bottom left): it shows your **fingerprint**, 10 groups of 4 characters, for
+example `63F8 184B 09E9 1C42 19E3 E9F2 40D9 CAA1 AC99 1606`. Keep the dialog open for step 5.
 
 ## Step 5: compare fingerprints
 
 Call each other (or meet), and read your fingerprints out loud:
 
 - what **you** see for `bob` (in the **contact** button of the conversation) must match
-  what **bob** sees in his own **my key**;
+  what **bob** sees in their own **my key**;
 - and the other way round.
 
 If they match, nobody swapped a key on the way. If they differ, do not use this contact:
@@ -88,7 +90,7 @@ same time. A message for an offline contact waits, encrypted, and leaves on its 
 
 | Button | What it does |
 |---|---|
-| `+ contact` | add a contact by pasting their key |
+| `+ contact` | add a contact: invite with a code, accept a code, or paste their key |
 | `+ group` | create a group you own |
 | `my key` | your key (**Copy key**) and your fingerprint |
 | `received files` | received files, kept encrypted; **Save as…** to take a copy out |

@@ -1,6 +1,56 @@
 Chapter 5. A contact is a name you choose plus their public key. The **fingerprint** is a
 short summary of that key, made to be compared out loud.
 
+## Two ways to add a contact
+
+- An **invitation code** (`4127-amber-nylon`): one of you creates it, the other types it.
+  Nothing long to copy; it lasts 10 minutes and serves once. See below.
+- The **public key**: a long text to send each other, then paste.
+
+Either way, compare the fingerprints afterwards.
+
+## With an invitation code
+
+One of you invites, the other accepts, **both online** (tavern open) within the same 10
+minutes. Below, alice invites bob.
+
+| Where | Who invites (alice) | Who accepts (bob) |
+|---|---|---|
+| Window | **+ contact**, **Invite with a code**, name `bob`, **Create a code** | **+ contact**, **Accept a code**, name `alice`, the code, **Accept** |
+| Room, window input line | `/invite bob` | `/accept alice 4127-amber-nylon` |
+| Command line | `tavern-cli contact invite bob` | `tavern-cli contact accept alice 4127-amber-nylon` |
+
+1. **alice creates the code.** Once connected to Tor, tavern draws it and shows it (in large
+   letters in the window, with a **Copy code** button):
+
+   ```
+     Invitation code: 4127-amber-nylon
+
+     Give it to bob (out loud, or by message). Valid until 14:32, for one use.
+   ```
+
+   Then it publishes the invitation over Tor ("30 s to 2 min"); the window shows "ready: your
+   contact can enter the code" once done. bob may type the code before: tavern keeps looking.
+2. **alice gives the code to bob**: out loud (phone, in person) is best; a message works too.
+3. **bob enters it.** Capitals and spaces do not matter (`4127 Amber nylon`); a word that is
+   not in tavern's list is reported at once. tavern looks for alice's invitation over Tor
+   ("looking for the invitation over Tor (attempt 1)…", for up to 5 minutes), then both
+   sides swap their keys, encrypted.
+4. **Both are added**, each under the name they chose:
+
+   ```
+   Contact "alice" added.
+   Fingerprint: ABF1 4BC3 B626 1B83 6207 AE1F 4EC9 E736 8FCD DB30
+   Check it with alice over another channel (out loud, ideally).
+   ```
+
+Nothing else to do: you have added each other. The code is then burnt, and so is it after 10
+minutes, or as soon as the dialog is closed (window) or the command stopped (Ctrl+C).
+
+**Sending the code by message?** It works, but whoever reads it within its 10 minutes could
+use it before bob. bob would then get an error ("invitation not found", or the exchange
+fails): start again with a new code, and in any case compare the fingerprints.
+
 ## The public key
 
 Your public key is a long text that starts with `taverne2:` (about 3,400 characters: it
@@ -15,19 +65,19 @@ It is **public**: send it by email, messenger, USB stick... Seeing it lets nobod
 messages, nor even see whether you are online: only your contacts can find your onion service
 (see below).
 
-## Adding a contact
+## Adding a contact with their key
 
 | Where | How |
 |---|---|
-| Window | **+ contact**: name, paste the key, **Add** |
+| Window | **+ contact**, **Paste their key**: name, paste the key, **Add** |
 | Command line | `tavern-cli contact add bob bob.pub` (file) or `tavern-cli contact add bob taverne2:...` (text) |
 
 The name is only for you: letters and digits (no accents), `-` and `_`, 64 characters at most.
 Your contact may call you something else.
 
 **Adding each other is required.** Your onion service only lets in your contacts and the
-members of your groups (160 at most). Until bob has added you, your messages to him wait in
-the send queue and leave on their own once he has.
+members of your groups (160 at most). Until bob has added you, your messages wait in the
+send queue and leave on their own once bob has. (An invitation code adds both sides at once.)
 
 ## Checking the fingerprint
 

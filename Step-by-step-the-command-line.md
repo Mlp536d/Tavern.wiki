@@ -22,6 +22,33 @@ Send `tavern-data/identite.pub` (or the `taverne2:` text) to your contacts.
 
 ## Step 2: contacts
 
+With an invitation code (both online within 10 minutes): one invites, the other accepts.
+
+```sh
+tavern-cli contact invite bob                       # shows a code: give it to bob
+tavern-cli contact accept alice 4127-amber-nylon    # on bob's side, with alice's code
+```
+
+```
+Connecting to the Tor network (the code comes once connected)...
+  Tor: 45%: connecting successfully; directory is fetching microdescriptors (0/9943)
+  preparing the invitation…
+
+  Invitation code: 4127-amber-nylon
+
+  Give it to bob (out loud, or by message). Valid until 14:32, for one use.
+  bob enters it with "Accept a code" (+ contact) in the window, /accept in the room,
+  or: tavern-cli contact accept <name> 4127-amber-nylon
+
+  publishing the invitation over Tor (30 s to 2 min)…
+  your contact is connecting…
+Contact "bob" added.
+Fingerprint: CFD7 367D 319A D7F9 9908 4C0E C564 D1EA 86C9 D966
+Check it with bob over another channel (out loud, ideally).
+```
+
+Or with the public keys:
+
 ```sh
 tavern-cli contact add bob bob.pub              # from the file bob sent you
 tavern-cli contact add carol taverne2:Xy3...    # or from the text
@@ -87,8 +114,7 @@ Alice:
 
 ```sh
 tavern-cli init
-tavern-cli me                        # sends identite.pub to bob
-tavern-cli contact add bob bob.pub   # once bob's key arrives
+tavern-cli contact invite bob        # reads the code out to bob, waits for bob to accept
 tavern-cli room                      # stays online
 ```
 
@@ -96,7 +122,7 @@ Bob:
 
 ```sh
 tavern-cli init
-tavern-cli contact add alice alice.pub
+tavern-cli contact accept alice 4127-amber-nylon   # the code alice read out
 tavern-cli send --to alice --text "it works!"
 ```
 

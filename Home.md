@@ -36,8 +36,10 @@ them). Your identity, contacts and groups are the same in both.
 ## In one minute
 
 1. Unpack the archive, open `tavern-gui`, choose a passphrase.
-2. Click **my key**, then **Copy key**, and send it to a friend. They do the same.
-3. Each of you clicks **+ contact** and pastes the other's key.
+2. Click **+ contact**, type a name for your friend, **Create a code**, and read them the
+   code (`4127-amber-nylon`); they click **+ contact**, **Accept a code**, and type it,
+   within 10 minutes.
+3. You have added each other: tavern shows the fingerprint.
 4. Compare your fingerprints out loud (phone, in person).
 5. Click the contact, write, press **Enter**. The message leaves as soon as you are both
    online.
