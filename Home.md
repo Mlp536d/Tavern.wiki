@@ -5,8 +5,9 @@ to the other over Tor, encrypted end to end with post-quantum cryptography. Noth
 installed on the system, and everything tavern keeps on disk is encrypted with your
 passphrase.
 
-> tavern is still in development. Versions are not compatible with each other: you and your
-> contacts must all use the [latest release](https://github.com/Mlp536d/Tavern/releases/latest).
+> From 1.0 on, every 1.x version opens the data folders of earlier 1.x versions and talks with
+> contacts on any 1.x: see [Updating](Installation#updating). Versions before 1.0 are not
+> compatible with it. Download the [latest release](https://github.com/Mlp536d/Tavern/releases/latest).
 
 ## Two programs, one folder
 
